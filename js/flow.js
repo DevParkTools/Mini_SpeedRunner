@@ -16,6 +16,7 @@ function doItem(id){
  else if(id==='touch'){const m=['auto','on','off'];S.touch=m[(m.indexOf(S.touch)+1)%3];updateTouchUI();save();sfx('sel')}
  else if(id==='lang'){S.lang=S.lang==='ko'?'en':'ko';save();sfx('sel')}
  else if(id==='fs'){toggleFS()}
+ else if(id==='rot'){sfx('sel');DPRotate.toggle()}
  else if(id==='restart'){sfx('ok');fadeTo(()=>{beginAct();state='card';stT=0;playMusic(null)})}
  else if(id==='quit'){sfx('ok');fadeTo(()=>{state='title';tphase=1;msel=0;stT=0;menuT0=0;playMusic('title')})}
  else if(id==='back'){state=retState;sfx('ok')}

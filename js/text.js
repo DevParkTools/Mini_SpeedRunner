@@ -152,6 +152,7 @@ const T={
  hint50:['50 MILES! JUMP AGAIN IN AIR = FIRST CLASS','50마일! 공중 점프 한 번 더 = 일등석 승급'],
  zone:['TERMINAL','국제선 청사'],zoneW:['AIRPORT','공항'],act:['GATE','게이트'],
  passed:[' HAS PASSED',' 통과!'],
+ rot:['ROTATE','화면 회전'],
  zoneAct:['TERMINAL GATE ','국제선 청사 게이트 '],
  tb:['TIME BONUS','시간 보너스'],rb:['RING BONUS','마일리지 보너스'],
  pressJ:['PRESS JUMP OR TAP','점프 키 또는 터치'],

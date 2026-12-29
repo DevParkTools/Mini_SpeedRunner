@@ -274,6 +274,7 @@ function panelItems(mode){
  a.push(['sfx',tr('sound'),S.sfx?tr('on'):tr('off'),S.sfx?'#7be06f':'#ff7a7a']);
  a.push(['touch',tr('touch'),tr(S.touch),'#7fd6ff']);
  if(document.fullscreenEnabled){const f=!!document.fullscreenElement;a.push(['fs',tr('fs'),f?tr('on'):tr('off'),f?'#7be06f':'#ff7a7a'])}
+ if(DPRotate.can)a.push(['rot',tr('rot'),DPRotate.on?tr('on'):tr('off'),DPRotate.on?'#7be06f':'#ff7a7a']);
  if(mode==='pause'){a.push(['restart',tr('restart')]);a.push(['quit',tr('quit')])}
  else a.push(['back',tr('back')]);
  return a;

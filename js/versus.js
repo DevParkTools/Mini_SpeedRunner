@@ -95,3 +95,4 @@ Duel.setup({
   state='title';tphase=1;msel=0;stT=40;menuT0=0;playMusic('title');
  }
 });
+DPRotate.button({css:'left:122px;top:15px',when:()=>state==='title'&&fadeDir===0&&!Duel.on&&!Duel.menu});
