@@ -40,7 +40,7 @@ function layout(){
  else{
   const si=Math.round(ph/340);
   if(si>=2&&Math.floor(ph/si)>=320){k=si;nh=Math.floor(ph/si)}else{k=ph/340;nh=340}
-  nw=min(Math.floor(pw/k),780);
+  nw=min(Math.floor(pw/k),900);
  }
  nw=Math.max(nw,120);nh=Math.max(nh,120);
  const q=Math.max(1,Math.min(4,Math.round(k*DPQuality.ratio/dpr)));

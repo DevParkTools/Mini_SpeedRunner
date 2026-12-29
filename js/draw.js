@@ -212,9 +212,12 @@ function drawWorld(){
  drawEnts(cx,cy);
  drawPT(0);
  if(Duel.on)drawFoe();
+ drawRunRib(p);
  drawPlayer(p);
  drawPT(1);
  g.restore();
+ const bv=abs(p.xsp);
+ if(bv>9&&!p.dead)DPFx.blur(g,(p.x-cx)*QS,(p.y-cy)*QS,min(.05,(bv-9)*.009));
 }
 function drawGear(){
  const x=VW-30,y=6;

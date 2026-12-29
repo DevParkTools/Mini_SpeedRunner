@@ -2,6 +2,7 @@ DPSettings.setup({
 theme:{bg:'#10163a',text:'#ffffff',accent:'#ffd21f',accentText:'#10163a',line:'#060a20',off:'#3b4a9a'},
 onChange:save,
 rows:[
+DPFx.row,
 {tab:'sound',type:'toggle',label:'배경음',get:()=>S.music,set:v=>{S.music=v}},
 {tab:'sound',type:'toggle',label:'효과음',get:()=>S.sfx,set:v=>{S.sfx=v;sfx('sel')}},
 {tab:'screen',type:'choice',label:'언어',options:[['ko','한국어'],['en','English']],get:()=>S.lang,set:v=>{S.lang=v}},
