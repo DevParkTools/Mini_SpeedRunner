@@ -75,6 +75,7 @@ function updateCam(p){
  cam.look+=clamp(lt-cam.look,-2,2);
  cam.x=clamp(cam.x,0,max(0,L.W-VW));cam.y=clamp(cam.y,0,L.H-VH);
 }
+let poseNow='idle',poseFr=0;
 function playerSprite(p){
  let pose='idle',fr=0;
  if(p.dead||p.hurt)pose='hurt';
@@ -93,6 +94,7 @@ function playerSprite(p){
  }else{
   if(p.jumped||p.rolling){pose='ball';fr=floor(p.spin)&7}else pose='fall';
  }
+ poseNow=pose;poseFr=fr;
  return charSprite(p.ch,pose,fr,p.sup);
 }
 function drawPlayer(p){
@@ -209,6 +211,7 @@ function drawWorld(){
  }
  drawEnts(cx,cy);
  drawPT(0);
+ if(Duel.on)drawFoe();
  drawPlayer(p);
  drawPT(1);
  g.restore();
@@ -227,7 +230,7 @@ function drawHUD(){
  text(tr('rings'),lx,40,(p.rings===0&&(F>>3&1))?'#ff5a5a':p.rings>=50?'#ffe27a':'#ffd21f',2);
  text(p.rings,nx,40-(hudPop>4?2:0),hudPop>0?'#ffff80':p.sup?'#ffe27a':'#ffffff',2);
  if(p.sup&&(F>>2&1))text(tr(p.hyper?'hyper':'super'),nx+44,40,'#ffe27a',2);
- gemRow(Math.round(VW/2-48),VH-14);
+ if(!Duel.on)gemRow(Math.round(VW/2-48),VH-14);
  if((G.combo|0)>=3){
   const cw=40,ct=G.comboT/150;
   text((S.lang==='ko'?'콤보 ':'COMBO ')+G.combo,lx,60,G.rushT>0&&(F>>2&1)?'#ffffff':'#7fe8ff',1);
@@ -235,7 +238,7 @@ function drawHUD(){
  }
  if(G.gemT>0)textO(tr('gem'),VW/2,Math.round(VH*0.4),(F>>2&1)?'#ffffff':'#7fd6ff','#102a6b',3,'center');
  g.drawImage(headSprite(p.ch),6,VH-30);
- text(CH[p.ch].name,28,VH-30,'#ffffff',1);text('X '+max(0,G.lives),28,VH-20,'#ffd21f',2);
+ text(CH[p.ch].name,28,VH-30,'#ffffff',1);if(!Duel.on)text('X '+max(0,G.lives),28,VH-20,'#ffd21f',2);
  const bb=L.bosses.find(q=>q.active&&!q.dead);
  if(bb){
   const w=bb.maxhp*14,bx=(VW-w)>>1,by=VW<420?60:8;
@@ -261,7 +264,7 @@ function drawHUD(){
  }
  if(G.actT>0){const t=G.actT,al=min(1,(170-t)/12,t/16),y=Math.round(VH*0.22);g.globalAlpha=al;textO(tr('zoneAct')+(G.act+1),VW/2,y,'#ffffff','#102a6b',2,'center');g.globalAlpha=1}
  if(G.flash>0){g.globalAlpha=G.flash/16*0.8;g.fillStyle='#ffffff';g.fillRect(0,0,VW,VH);g.globalAlpha=1}
- if(state==='play')drawGear();
+ if(state==='play'&&!Duel.on)drawGear();
 }
 function panelItems(mode){
  const a=[];

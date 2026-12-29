@@ -4,6 +4,7 @@ function startGame(){
  fadeTo(()=>{beginAct();state='card';stT=0;playMusic(null)});
 }
 function openSettings(){
+ if(Duel.on)return;
  sfx('ok');
  if(state==='play'){state='pause';menuMode='pause';msel=0}
  else{retState=state;state='options';menuMode='options';msel=0}
@@ -106,6 +107,7 @@ function update(){
   if(ok||pressed.up||pressed.down||pressed.left||pressed.right){initAudio();state='title';stT=0;tphase=1;playMusic('title')}
  }else if(state==='title'){
   updatePT();
+  if(Duel.menu)return;
   {
    menuNav(2);
    if(ok){
@@ -132,7 +134,11 @@ function update(){
   if(stT%3===0)updatePT();
   if(stT>140){state='play';stT=0;playMusic('stage')}
  }else if(state==='play'){
-  if(pressed.start||pressed.back){state='pause';menuMode='pause';msel=0;sfx('sel');return}
+  if(Duel.on){
+   if(!Duel.live){updatePT();return}
+   stepDuel();
+   if(!Duel.live)return;
+  }else if(pressed.start||pressed.back){state='pause';menuMode='pause';msel=0;sfx('sel');return}
   const p=G.p;
   updateFC();
   if(G.gemT>0)G.gemT--;if(G.actT>0)G.actT--;if(G.warnT>0)G.warnT--;if(G.hintT>0)G.hintT--;if(G.msgT>0)G.msgT--;if(G.flash>0)G.flash--;
@@ -142,9 +148,10 @@ function update(){
   updateEnts();
   updatePT();
   updateCam(p);
-  if(!p.dead&&G.time>=36000)die(p);
+  if(!Duel.on&&!p.dead&&G.time>=36000)die(p);
   if(p.dead&&p.deadT>90&&fadeDir===0){
    fadeTo(()=>{
+    if(Duel.on){spawn();return}
     G.lives--;
     if(G.lives<=0){state='over';stT=0;playMusic(null);if(G.score>S.best){S.best=G.score;save()}}
     else spawn();

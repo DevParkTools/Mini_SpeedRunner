@@ -286,7 +286,7 @@ function shieldAbility(p){
  else{p.ysp=-5.5;sfx('jump');fxShock(p.x,p.y,20,'#ffe27a');fxSpark(p.x,p.y,10,'#ffe27a',2.4)}
 }
 function goSuper(p){
- p.sup=1;p.supT=0;p.used=false;p.hyper=G.em.every(v=>v)?1:0;
+ p.sup=1;p.supT=0;p.used=false;p.hyper=!Duel.on&&G.em.every(v=>v)?1:0;
  hitstop=14;shake=8;G.flash=16;G.msgT=100;sfx('super');
  fxShock(p.x,p.y,34,'#fff6a0');fxShock(p.x,p.y,22,'#ffffff');fxSpark(p.x,p.y,24,'#ffe27a',3.2);
 }

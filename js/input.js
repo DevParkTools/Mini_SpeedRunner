@@ -8,8 +8,8 @@ function clearPressed(){for(const k in pressed)pressed[k]=0}
 const keyMap={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',Space:'jump',KeyZ:'jump',KeyX:'jump',KeyC:'jump',KeyK:'jump',Enter:'start',KeyP:'back',Escape:'back'};
 addEventListener('keydown',e=>{const k=keyMap[e.code];if(k){e.preventDefault();initAudio();if(!e.repeat)setKey(k,1)}});
 addEventListener('keyup',e=>{const k=keyMap[e.code];if(k){e.preventDefault();setKey(k,0)}});
-addEventListener('blur',()=>{for(const k in held)held[k]=0;if(state==='play'){state='pause';menuMode='pause';msel=0}});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='play'){state='pause';menuMode='pause';msel=0}});
+addEventListener('blur',()=>{for(const k in held)held[k]=0;if(state==='play'&&!Duel.on){state='pause';menuMode='pause';msel=0}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='play'&&!Duel.on){state='pause';menuMode='pause';msel=0}});
 addEventListener('contextmenu',e=>e.preventDefault());
 let touchSeen=false;
 try{touchSeen=matchMedia('(pointer:coarse)').matches}catch(e){}

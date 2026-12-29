@@ -128,5 +128,6 @@ for(const b of L.bosses){
  for(const k of L.posts){
   if(!k.on&&p.x>k.x&&abs(p.y+19-k.y)<150){k.on=1;k.t=0;G.cp={x:k.x,gy:k.y,time:G.time};sfx('post');fxSpark(k.x,k.y-22,10,'#9fd6ff',2)}
  }
- if(!G.fin&&p.x>L.goalX){G.fin=1;G.finT=0;sfx('goal');playMusic(null)}
+ if(Duel.on){if(p.x>L.goalX&&Duel.live){sfx('goal');Duel.decide(true)}}
+ else if(!G.fin&&p.x>L.goalX){G.fin=1;G.finT=0;sfx('goal');playMusic(null)}
 }
