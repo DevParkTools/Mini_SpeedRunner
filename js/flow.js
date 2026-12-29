@@ -6,21 +6,10 @@ function startGame(){
 function openSettings(){
  if(Duel.on)return;
  sfx('ok');
- if(state==='play'){state='pause';menuMode='pause';msel=0}
- else{retState=state;state='options';menuMode='options';msel=0}
+ if(state==='play')pauseGame();
+ else DPSettings.open();
 }
-function doItem(id){
- if(id==='resume'){state='play';sfx('ok')}
- else if(id==='music'){S.music=!S.music;save();sfx('sel')}
- else if(id==='sfx'){S.sfx=!S.sfx;save();sfx('sel')}
- else if(id==='touch'){const m=['auto','on','off'];S.touch=m[(m.indexOf(S.touch)+1)%3];updateTouchUI();save();sfx('sel')}
- else if(id==='lang'){S.lang=S.lang==='ko'?'en':'ko';save();sfx('sel')}
- else if(id==='fs'){toggleFS()}
- else if(id==='rot'){sfx('sel');DPRotate.toggle()}
- else if(id==='restart'){sfx('ok');fadeTo(()=>{beginAct();state='card';stT=0;playMusic(null)})}
- else if(id==='quit'){sfx('ok');fadeTo(()=>{state='title';tphase=1;msel=0;stT=0;menuT0=0;playMusic('title')})}
- else if(id==='back'){state=retState;sfx('ok')}
-}
+function pauseGame(){state='pause';DPSettings.open('game')}
 function pickChar(i,start){
  if(S.char===i&&start){sfx('ok');startGame();return}
  if(S.char!==i){S.char=i;save();sfx('sel')}
@@ -32,10 +21,6 @@ function tap(x,y){
  if(state==='boot'){pressed.jump=1;return}
  if(state==='results'||state==='ending'||state==='over'){pressed.jump=1;return}
  if((state==='play'||state==='title'||state==='select')&&x>VW-44&&y<40){openSettings();return}
- if(state==='options'||state==='pause'){
-  const pr=panelRect;
-  if(pr&&(x<pr.x||x>pr.x+pr.w||y<pr.y||y>pr.y+pr.h)){if(state==='pause'){state='play';sfx('ok')}else{state=retState;sfx('ok')}return}
- }
  for(const r of menuRects){
   if(x>=r.x&&x<r.x+r.w&&y>=r.y&&y<r.y+r.h){
    if(state==='title'){
@@ -45,7 +30,7 @@ function tap(x,y){
     if(r.id==='go'){sfx('ok');startGame()}
     else if(r.id==='back'){sfx('ok');fadeTo(()=>{state='title';tphase=1;msel=0;stT=40;menuT0=0})}
     else if(r.id[0]==='c')pickChar(+r.id[1],true);
-   }else if(state==='options'||state==='pause')doItem(r.id);
+   }
    return;
   }
  }
@@ -123,12 +108,6 @@ function update(){
   if(pressed.right){S.char=(S.char+1)%3;save();sfx('sel');selBounce=14}
   if(pressed.jump||pressed.start){sfx('ok');startGame()}
   else if(pressed.back)fadeTo(()=>{state='title';tphase=1;msel=0;stT=40;menuT0=0});
- }else if(state==='options'||state==='pause'){
-  const items=panelItems(state==='pause'?'pause':'options');
-  menuNav(items.length);
-  if(pressed.back){if(state==='pause'){state='play';sfx('ok')}else{state=retState;sfx('ok')}}
-  else if(pressed.jump||pressed.start)doItem(items[msel][0]);
-  else if(pressed.left||pressed.right){const id=items[msel][0];if(id==='music'||id==='sfx'||id==='touch'||id==='lang')doItem(id)}
  }else if(state==='special'){
   ssUpdate();
  }else if(state==='card'){
@@ -139,7 +118,7 @@ function update(){
    if(!Duel.live){updatePT();return}
    stepDuel();
    if(!Duel.live)return;
-  }else if(pressed.start||pressed.back){state='pause';menuMode='pause';msel=0;sfx('sel');return}
+  }else if(pressed.start||pressed.back){sfx('sel');pauseGame();return}
   const p=G.p;
   updateFC();
   if(G.gemT>0)G.gemT--;if(G.actT>0)G.actT--;if(G.warnT>0)G.warnT--;if(G.hintT>0)G.hintT--;if(G.msgT>0)G.msgT--;if(G.flash>0)G.flash--;

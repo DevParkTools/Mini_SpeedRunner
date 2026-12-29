@@ -238,7 +238,7 @@ function drawHUD(){
  }
  if(G.gemT>0)textO(tr('gem'),VW/2,Math.round(VH*0.4),(F>>2&1)?'#ffffff':'#7fd6ff','#102a6b',3,'center');
  g.drawImage(headSprite(p.ch),6,VH-30);
- text(CH[p.ch].name,28,VH-30,'#ffffff',1);if(!Duel.on)text('X '+max(0,G.lives),28,VH-20,'#ffd21f',2);
+ text(CH[p.ch].name,28,VH-35,'#ffffff',1);if(!Duel.on)text('X '+max(0,G.lives),28,VH-20,'#ffd21f',2);
  const bb=L.bosses.find(q=>q.active&&!q.dead);
  if(bb){
   const w=bb.maxhp*14,bx=(VW-w)>>1,by=VW<420?60:8;
@@ -265,34 +265,4 @@ function drawHUD(){
  if(G.actT>0){const t=G.actT,al=min(1,(170-t)/12,t/16),y=Math.round(VH*0.22);g.globalAlpha=al;textO(tr('zoneAct')+(G.act+1),VW/2,y,'#ffffff','#102a6b',2,'center');g.globalAlpha=1}
  if(G.flash>0){g.globalAlpha=G.flash/16*0.8;g.fillStyle='#ffffff';g.fillRect(0,0,VW,VH);g.globalAlpha=1}
  if(state==='play'&&!Duel.on)drawGear();
-}
-function panelItems(mode){
- const a=[];
- if(mode==='pause')a.push(['resume',tr('resume')]);
- a.push(['lang',tr('lang'),tr('langv'),'#7fd6ff']);
- a.push(['music',tr('music'),S.music?tr('on'):tr('off'),S.music?'#7be06f':'#ff7a7a']);
- a.push(['sfx',tr('sound'),S.sfx?tr('on'):tr('off'),S.sfx?'#7be06f':'#ff7a7a']);
- a.push(['touch',tr('touch'),tr(S.touch),'#7fd6ff']);
- if(document.fullscreenEnabled){const f=!!document.fullscreenElement;a.push(['fs',tr('fs'),f?tr('on'):tr('off'),f?'#7be06f':'#ff7a7a'])}
- if(DPRotate.can)a.push(['rot',tr('rot'),DPRotate.on?tr('on'):tr('off'),DPRotate.on?'#7be06f':'#ff7a7a']);
- if(mode==='pause'){a.push(['restart',tr('restart')]);a.push(['quit',tr('quit')])}
- else a.push(['back',tr('back')]);
- return a;
-}
-function drawPanel(title,items,sel){
- const n=items.length,rh=min(26,floor((VH-56)/n)),pw=min(VW-16,300),ph=36+n*rh+10,px=(VW-pw)>>1,py=Math.max(4,(VH-ph)>>1);
- g.fillStyle='rgba(0,0,0,.6)';g.fillRect(0,0,VW,VH);
- g.fillStyle='#10163a';g.fillRect(px,py,pw,ph);
- g.fillStyle='#ffd21f';g.fillRect(px,py,pw,2);g.fillRect(px,py+ph-2,pw,2);g.fillRect(px,py,2,ph);g.fillRect(px+pw-2,py,2,ph);
- g.fillStyle='#3b4a9a';g.fillRect(px+3,py+3,pw-6,1);g.fillRect(px+3,py+ph-4,pw-6,1);
- text(title,VW/2,py+12,'#ffd21f',2,'center');
- items.forEach((it,i)=>{
-  const y=py+36+i*rh,on=i===sel;
-  if(on){g.fillStyle='#2a3a8a';g.fillRect(px+6,y,pw-12,rh-2)}
-  const ty=y+floor((rh-2-14)/2);
-  text(it[1],px+14,ty,on?'#ffd21f':'#ffffff',2);
-  if(it[2])text(it[2],px+pw-14,ty,it[3]||'#ffffff',2,'right');
-  menuRects.push({x:px+6,y,w:pw-12,h:rh-2,id:it[0]});
- });
- panelRect={x:px,y:py,w:pw,h:ph};
 }

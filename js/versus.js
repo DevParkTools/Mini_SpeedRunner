@@ -68,7 +68,7 @@ function drawFoe(){
 Duel.setup({
  game:'Mini_SpeedRunner',title:'마지막 한 자리',desc:'탑승구에 먼저 도착하면 이깁니다. 넘어지면 가까운 안내판에서 다시 뜁니다.',top:6,topTall:66,
  theme:{accent:'#ffd21f',accentInk:'#10163a',bg:'#eef4ff',ink:'#10163a',line:'#10163a'},
- launcher:{text:'대전하기',css:'left:calc(env(safe-area-inset-left,0px) + 12px);top:calc(env(safe-area-inset-top,0px) + 12px)',when:()=>state==='title'&&fadeDir===0},
+ launcher:{text:'대전하기',css:'left:calc(env(safe-area-inset-left,0px) + 12px);top:calc(env(safe-area-inset-top,0px) + 12px)',when:()=>!DPSettings.isOpen&&state==='title'&&fadeDir===0},
  prepare(m){
   fadeDir=0;fadeA=0;fadeCb=null;hitstop=0;shake=0;
   G.score=0;G.lives=3;G.act=0;G.p=null;G.em=[1,1,1,1,1,1,1];
@@ -95,4 +95,4 @@ Duel.setup({
   state='title';tphase=1;msel=0;stT=40;menuT0=0;playMusic('title');
  }
 });
-DPRotate.button({css:'left:122px;top:15px',when:()=>state==='title'&&fadeDir===0&&!Duel.on&&!Duel.menu});
+DPRotate.button({css:'left:122px;top:15px',when:()=>!DPSettings.isOpen&&state==='title'&&fadeDir===0&&!Duel.on&&!Duel.menu});

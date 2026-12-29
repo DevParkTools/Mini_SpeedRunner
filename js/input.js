@@ -8,8 +8,8 @@ function clearPressed(){for(const k in pressed)pressed[k]=0}
 const keyMap={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',Space:'jump',KeyZ:'jump',KeyX:'jump',KeyC:'jump',KeyK:'jump',Enter:'start',KeyP:'back',Escape:'back'};
 addEventListener('keydown',e=>{const k=keyMap[e.code];if(k){e.preventDefault();initAudio();if(!e.repeat)setKey(k,1)}});
 addEventListener('keyup',e=>{const k=keyMap[e.code];if(k){e.preventDefault();setKey(k,0)}});
-addEventListener('blur',()=>{for(const k in held)held[k]=0;if(state==='play'&&!Duel.on){state='pause';menuMode='pause';msel=0}});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='play'&&!Duel.on){state='pause';menuMode='pause';msel=0}});
+addEventListener('blur',()=>{for(const k in held)held[k]=0;if(state==='play'&&!Duel.on)pauseGame()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='play'&&!Duel.on)pauseGame()});
 addEventListener('contextmenu',e=>e.preventDefault());
 let touchSeen=false;
 try{touchSeen=matchMedia('(pointer:coarse)').matches}catch(e){}
@@ -43,15 +43,18 @@ function layout(){
   nw=min(Math.floor(pw/k),780);
  }
  nw=Math.max(nw,120);nh=Math.max(nh,120);
- if(nw!==VW||nh!==VH){VW=nw;VH=nh;setCanvas()}
+ const q=Math.max(1,Math.min(4,Math.round(k*DPQuality.ratio/dpr)));
+ if(nw!==VW||nh!==VH||q!==QS){VW=nw;VH=nh;QS=q;setCanvas()}
  const cw=VW*k/dpr,ch=VH*k/dpr,root=document.documentElement.style;
- if(ovOn){const tw2=Math.max(1,Math.round(VW*k)),th2=Math.max(1,Math.round(VH*k));if(tv.width!==tw2||tv.height!==th2){tv.width=tw2;tv.height=th2}tv.style.width=cw+'px';tv.style.height=ch+'px';tv.style.left=cv.style.left;tv.style.top=(por?'env(safe-area-inset-top,0px)':((vh-ch)/2)+'px')}
  cv.style.width=cw+'px';cv.style.height=ch+'px';cv.style.left=((vw-cw)/2)+'px';
  if(por)cv.style.top='env(safe-area-inset-top,0px)';else cv.style.top=((vh-ch)/2)+'px';
+ if(ovOn){const tw2=Math.max(1,Math.round(VW*k)),th2=Math.max(1,Math.round(VH*k));if(tv.width!==tw2||tv.height!==th2){tv.width=tw2;tv.height=th2}tv.style.width=cw+'px';tv.style.height=ch+'px';tv.style.left=cv.style.left;tv.style.top=(por?'env(safe-area-inset-top,0px)':((vh-ch)/2)+'px')}
+ root.setProperty('--ps',S.ps);root.setProperty('--po',S.po);document.body.classList.toggle('lefty',S.lefty);
  root.setProperty('--u',(Math.min(vw,vh)/100)+'px');
  document.body.classList.toggle('portrait',por);
 }
 addEventListener('resize',layout);
+DPQuality.onChange(layout);
 addEventListener('orientationchange',()=>setTimeout(layout,200));
 try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}catch(e){}
 function toggleFS(){

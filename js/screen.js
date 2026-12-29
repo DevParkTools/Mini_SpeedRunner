@@ -12,7 +12,7 @@ const g=cv.getContext('2d');
 const tv=document.getElementById('t'),tc=tv&&tv.getContext?tv.getContext('2d'):null,ovOn=!!tc,TQ=[];
 const OVF='"Pretendard","Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,Galmuri11,sans-serif';
 let dc=g;
-const QS=2;
+let QS=2;
 const rawDraw=g.drawImage;
 g.drawImage=function(im,a,b,c,d,e,f,h,i){
  const n=arguments.length,s=im.hd;

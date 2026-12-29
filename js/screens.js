@@ -274,11 +274,6 @@ function draw(){
  if(state==='boot')drawBoot();
  else if(state==='title')drawTitle();
  else if(state==='select')drawSelectScreen();
- else if(state==='options'){
-  if(retState==='select')drawSelectScreen();else drawTitle();
-  menuRects.length=0;TQ.length=0;
-  drawPanel(tr('settings'),panelItems('options'),msel);
- }
  else if(state==='special')ssDraw();
  else if(state==='card')drawCard();
  else if(state==='results')drawResults();
@@ -287,7 +282,6 @@ function draw(){
  else{
   drawWorld();drawFern();drawHUD();
   if(G.bonus&&G.bonus.live)drawTally();
-  if(state==='pause'){menuRects.length=0;TQ.length=0;drawPanel(tr('paused'),panelItems('pause'),msel)}
  }
  drawIris();
  flushText();
